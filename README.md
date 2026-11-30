@@ -1,5 +1,5 @@
 --------------------------------------------------------------------------------
-Local AI Testing Place
+Local AI Testing Place.
 --------------------------------------------------------------------------------
 I will be testing out different projects, and Publishing it 
 onto this Repo to learn how to build a Project with the Help 
