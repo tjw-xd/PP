@@ -15,12 +15,12 @@ class ScientificCalculator:
         self.angle_mode = 'deg'  # 'deg' or 'rad'
         self.expression_buffer = ""
         
-        # Create display frame with history panel
-        self.display_frame = tk.Frame(root)
-        self.display_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+        # Create main frame using pack (consistent geometry manager)
+        self.main_frame = tk.Frame(root)
+        self.main_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
         
         # History panel
-        self.history_frame = tk.LabelFrame(self.display_frame, text="Calculation History", font=('Arial', 12))
+        self.history_frame = tk.LabelFrame(self.main_frame, text="Calculation History", font=('Arial', 12))
         self.history_frame.pack(fill=tk.X, pady=(0, 5))
         self.history_text = tk.Text(self.history_frame, height=8, font=('Courier', 10), bg='#f5f5f5')
         scrollbar = ttk.Scrollbar(self.history_frame, orient=tk.VERTICAL, command=self.history_text.yview)
@@ -29,11 +29,11 @@ class ScientificCalculator:
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
         
         # Main display with larger font and better styling
-        self.display = tk.Entry(self.display_frame, font=('Arial', 28), justify='right', bd=10, relief=tk.FLAT)
-        self.display.grid(row=0, column=0, columnspan=7, sticky='ew', padx=5, pady=5)
+        self.display = tk.Entry(self.main_frame, font=('Arial', 28), justify='right', bd=10, relief=tk.FLAT)
+        self.display.pack(fill=tk.X, pady=5)
         
-        # Create buttons frame with improved layout
-        self.buttons_frame = tk.Frame(root)
+        # Create buttons frame
+        self.buttons_frame = tk.Frame(self.main_frame)
         self.buttons_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
         
         # Define button layout - improved grid structure
@@ -45,15 +45,15 @@ class ScientificCalculator:
         # Add theme toggle button
         self.theme_var = tk.BooleanVar(value=False)
         self.theme_btn = tk.Button(self.buttons_frame, text="🌙/☀️", command=self.toggle_theme, width=3)
-        self.theme_btn.grid(row=10, column=0, padx=5, pady=5)
+        self.theme_btn.pack(side=tk.LEFT, padx=5, pady=5)
         
         # Add memory status indicator
         self.memory_label = tk.Label(self.buttons_frame, text="M: 0", font=('Arial', 9), bg='#f5f5f5')
-        self.memory_label.grid(row=10, column=6, padx=5, pady=5)
+        self.memory_label.pack(side=tk.RIGHT, padx=5, pady=5)
         
         # Add angle mode indicator
         self.angle_label = tk.Label(self.buttons_frame, text="DEG", font=('Arial', 9), bg='#f5f5f5')
-        self.angle_label.grid(row=10, column=7, padx=5, pady=5)
+        self.angle_label.pack(side=tk.RIGHT, padx=5, pady=5)
         
     def create_buttons(self):
         # Button configuration with enhanced scientific functions
@@ -126,7 +126,7 @@ class ScientificCalculator:
             'rand': {'row': 9, 'col': 4, 'text': 'rand', 'command': lambda: self.append('rand()')},
         }
         
-        # Create buttons
+        # Create buttons using pack (consistent geometry manager)
         for key, config in btn_config.items():
             tk.Button(
                 self.buttons_frame,
@@ -135,7 +135,7 @@ class ScientificCalculator:
                 width=4,
                 height=2,
                 command=config['command']
-            ).grid(row=config['row'], column=config['col'], padx=3, pady=3)
+            ).pack(fill=tk.X, padx=3, pady=3)
         
         # Add equals button spanning two columns with better styling
         tk.Button(
@@ -146,7 +146,7 @@ class ScientificCalculator:
             height=2,
             command=self.calculate,
             bg='#ff6b6b'
-        ).grid(row=5, column=3, padx=3, pady=3)
+        ).pack(fill=tk.X, padx=3, pady=3)
         
     def append(self, value):
         self.display.insert(tk.END, value)
